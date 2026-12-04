@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="de"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#142d55"/><meta name="description" content="Interaktiver Informatik-Lernkurs über Modelle, Modellarten, Eigenschaften und Grenzen für Klasse 11 am Beruflichen Gymnasium."/><title>Modelle verstehen · Informatik UE 1</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<div class="app" id="app">
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">M<span>²</span></div><div><strong>MODELL<span>LAB</span></strong><small>Informatik · Klasse 11</small></div><button class="sidebar-close" id="mobileClose" aria-label="Menü schließen">×</button></div><div class="profile" id="profileSide"></div><nav id="chapterNav" class="chapters" aria-label="Kapitel"></nav><div class="side-bottom"><button data-action="gallery" class="navaux">▦ Modellgalerie</button><button data-action="glossary" class="navaux">⌕ Begriffslexikon</button><button data-action="checklist" class="navaux">☑ Kompetenz-Check</button><button data-action="teacher" id="teacherNav" class="navaux hidden">▣ Lehrerbereich</button><button data-action="shop" class="navaux">✦ Avatar-Shop</button><button data-action="print" class="navaux">▤ Antworten als PDF</button></div></aside>
+ <div class="main-frame"><header class="topbar"><button class="menu-toggle" id="mobileMenu" aria-label="Menü öffnen">☰</button><div class="crumb" id="crumb">Lernwelt · Modelle verstehen</div><div class="top-actions"><span class="stat" id="xpTop">✦ 0 XP</span><span class="stat coin" id="coinsTop">◈ 0</span><span class="user-chip" id="userChip">Gast</span><button class="icon-btn" id="authOpen" title="Anmeldung und Konto">⇥</button></div></header>
+ <main id="content" class="content"></main><footer class="footer"><div>© Schulisches Lernmaterial · <a href="#" data-action="sources">Quellen & Lizenzen</a> · <a href="#" data-action="ki">KI-Nachweis</a></div><div>ModelLab · UE 1 · 04.12.2026</div></footer></div>
+</div>
+<div class="overlay hidden" id="modalOverlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-x" data-action="close-modal" aria-label="Schließen">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast" aria-live="polite"></div>
+<div id="printArea" class="print-area"></div>
+<script type="module" src="app.js"></script>
+</body></html>

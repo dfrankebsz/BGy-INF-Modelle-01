@@ -1,75 +1,83 @@
-# Modell-Detektive – digitaler Informatik-Lernkurs
+# ModellLab – Informatik UE 1 (eigenständige Neufassung vom 04.12.2026)
 
-**Thema:** Grundlagen informatischer Modelle, Berufliches Gymnasium, Klasse 11.  
-**Stand:** 24. November 2026 · Version 3 (dynamische Kapitelzähler).  
-**Stack:** Reines HTML/CSS/JavaScript, Netlify Functions, Netlify Blobs und PDFKit. **Keine Supabase-Datenbank und kein allgemeiner `AUTH`-Schlüssel.**
+**Thema:** Informatische Modelle, Modellbegriff, vier Modellarten, drei Modelleigenschaften, vier Modellgrenzen und die begründete Auswahl von Modellen. Zielgruppe: Klasse 11, Berufliches Gymnasium.
 
-## Inhalt
+## Wichtig: Diese Version ist eigenständig
 
-Der Kurs enthält die Inhalte der beigefügten Präsentation *Grundlagen Modelle_2026_Skript.pptx*: Modellbegriff, Original/Abstraktion, fünf Modellzwecke, vier Modellarten, Abbildungs-, Verkürzungs- und pragmatisches Merkmal, vier Modellgrenzen und die Fallstudie zu verzögerten Kundenbestellungen.
+Die Quell-ZIP des zuvor eingesetzten UE1-Kurses lag bei der Überarbeitung nicht vor. Deshalb ist dies ein **vollständiges neues Projekt**, kein Patch der früheren ZIP. Frühere Benutzerkonten und Lernstände können **nicht automatisch übernommen** werden. Bestehende Netlify-Sites sollten vor dem Deployment gesichert werden. Für eine getrennte Erprobung ist ein eigenes GitHub-Repository und eine separate Netlify-Site empfehlenswert.
 
-- Fünf Kapitel mit **automatisch angezeigter, inhaltlich gewichteter Aufgabenanzahl** (4 / 6 / 9 / 10 / 11; insgesamt 40 reguläre Aufgaben). Einfache Einführungen enthalten weniger Übungen, Eigenschaften, Grenzen und Modellbeurteilung entsprechend mehr. Über alle regulären Aufgaben gilt: AFB I 25 %, AFB II 50 %, AFB III 25 %.
-- Fünf Bonusaufgaben (AFB II/III), zusätzlich auf die vertiefenden Kapitel konzentriert: 0 / 1 / 1 / 1 / 2.
-- Abschlusstest mit zehn Aufgaben und Selbstcheck mit neun Kompetenzen (Skala 1–5).
-- Interaktive Karten, Kostenfunktion, Modellabstraktion, Angebots-/Nachfragegrafik und Vergleich von Organigramm, Umsatz- und Prozessdiagramm.
-- Multiple Choice (einzeln/mehrfach), Richtig/Falsch, Kategorisierung und Drag-and-Drop mit Touch-/Tastatur-Alternative, Zuordnung, Reihenfolge, Zahleneingabe, Freitext mit Musterlösung.
-- XP, Levels, Avatar, Outfits, Haustiere, Galerie und Shop. Bereits verdiente XP bleiben als Gesamtpunktestand erhalten; nur das verfügbare Guthaben sinkt durch Käufe.
-- Gäste: Browser-lokale Speicherung. Konten: Klasse + selbstgewählter Nickname + Passwort; Daten geräteübergreifend über Netlify Blobs. PDF-Export der eigenen bearbeiteten Aufgaben.
+## Neue Inhalte
 
-## Deployment aus dem ZIP über GitHub und Netlify
+- **97 einzeln verfasste Aufgaben** in **9 Kapiteln**. Anspruchsvolle Kapitel enthalten mehr Aufgaben als Einführungen; 8 Aufgabenformate einschließlich Drag-and-drop, Zuordnung, Kategorisierung, Zahlenaufgaben und Freitext.
+- **12 Modellbeispiele**, davon **6 veröffentlichte echte Wikimedia-Commons-Abbildungen**. Die Originalquellen stehen in jedem Kartenblock sowie im Quellenbereich.
+- **3 interaktive mathematische/planerische Modelle**: Angebot und Nachfrage (Nachfrageverschiebung), Kosten/Erlös (Fixkosten), Gantt (Materialbeschaffungsdauer). Die verwendeten Zahlen sind didaktische Parameter, keine real erhobenen Unternehmensdaten.
+- **Eigene grafische Unterrichtsmodelle**: Organigramm, BPMN, vereinfachter Liniennetzplan, Datenmodell. Diese sind ausdrücklich als fiktive oder didaktische Darstellung gekennzeichnet.
+- **Hochwertige Aufgaben statt identischer Wiederholungen**: Modellanalysen, Modellvergleiche, Beurteilung von Modellgrenzen, fachrichtungsbezogene Praxisfälle und Rechenaufgaben mit vollständigen Lösungswegen.
+- Gamification: XP, Coins, Avatar-Outfits und Haustiere. Bonusaufgaben ab AFB 2.
+- Abschlussprüfung und **8 Punkte umfassende Kompetenzcheckliste** (Skala 1–5, Abschlussmarkierung rückgängig machbar).
+- Musterlösungen nach einer Bestätigungsfrage. Freitext wird **nicht automatisch bewertet**, sondern selbst geprüft.
+- Ausdruck aller bearbeiteten Aufgaben einschließlich der gespeicherten eigenen Antworten über **„Antworten als PDF“ → Browser-Druckdialog → „Als PDF speichern“**.
 
-1. ZIP **entpacken**. Den **Inhalt des entpackten Ordners** (also `index.html`, `netlify.toml`, `course-data.js`, `app.js`, `styles.css`, `package.json`, `netlify/`, `scripts/` und `assets/`) in das **Stammverzeichnis** eines neuen GitHub-Repositories hochladen. **Nicht die ZIP-Datei selbst** als einzige Datei hochladen.
-2. In Netlify **Add new project → Import an existing project → GitHub** auswählen, das Repository verbinden.
-3. Netlify liest `netlify.toml`: Publish directory `dist` und Functions directory `netlify/functions`. Netlify führt `npm run build` aus und installiert die Abhängigkeiten aus `package.json`. Nur `dist/` wird öffentlich ausgeliefert; der Netlify-Functions-Code bleibt serverseitig. Node.js 22.13 oder neuer verwenden.
-4. **Bevor eine Lehrkraft registriert wird:** Unter **Project configuration → Environment variables** die Variable `TEACHER_ACCESS_CODE` mit einem **langen, geheimen, selbst gewählten Code (mindestens 16 Zeichen)** anlegen. Dieser muss für **Functions/Runtime** verfügbar sein. **Nicht in den Quellcode, nicht in GitHub und nicht in `netlify.toml` eintragen.** Anschließend **neu deployen**. Es ist kein allgemeiner `AUTH`-Schlüssel erforderlich.
-5. Webseite öffnen. Im Gastmodus ist der gesamte Kurs benutzbar. Für einen Schülerzugang im Dialog `Registrieren` die Rolle `Schüler/in`, Klasse, Nickname und Passwort wählen. Für ein Lehrerkonto Rolle `Lehrkraft`, **dieselbe Klasse** und den Code aus Schritt 4 eingeben.
-6. In der Lehreransicht erscheinen nur Schülerkonten aus **der Klasse des Lehrerkontos**. Für mehrere Klassen kann die Lehrkraft pro Klasse ein eigenes Lehrerkonto erstellen. Die Klasse wird pro Konto bei der Registrierung festgelegt.
-7. Nach einem Lehrkraft-Passwortreset wird ein **vorläufiges Passwort nur einmal angezeigt**. Persönlich übermitteln. Beim nächsten Login ist ein Passwortwechsel erforderlich.
+## Netlify-Bereitstellung
 
-Die Netlify-Umgebungsvariable muss über die **Netlify-Oberfläche** (oder CLI) gesetzt werden; Variablen in `netlify.toml` stehen Functions nicht automatisch zur Verfügung. Hinweise: https://docs.netlify.com/build/functions/environment-variables/ und https://docs.netlify.com/build/data-and-storage/netlify-blobs/ .
+1. ZIP **entpacken** und die enthaltenen Projektdateien direkt in ein GitHub-Repository hochladen – **nicht** das ZIP selbst als einzige Datei hochladen.
+2. In Netlify eine neue Site mit dem GitHub-Repository verbinden.
+3. Build-Befehl: `npm run build`; Veröffentlichungsverzeichnis: `dist`; Functions: `netlify/functions`.
+4. Node 22 nutzen (in `netlify.toml` konfiguriert). Netlify installiert automatisch `@netlify/blobs`.
+5. Unter **Site configuration → Environment variables** eine Variable `TEACHER_ACCESS_CODE` anlegen. Der Wert muss **mindestens 12 Zeichen** besitzen. Es wird keine globale `AUTH`-Variable oder Supabase benötigt.
+6. Site veröffentlichen. Lehrkraft und Lernende können bei der Registrierung jeweils **Klasse**, **Nickname** und **Passwort** angeben. Lehrkräfte zusätzlich den Lehrercode.
 
-## Datenhaltung und Zugriffsregeln
+Beispiel für einen lokal selbst gewählten Code: mindestens 12 Zeichen. **Verwenden Sie nicht dieses README als Geheimnisquelle und veröffentlichen Sie den Code nie in GitHub.**
 
-- `modellkurs-accounts-v1`: Nickname (klassenbezogen), Klasse, Rolle, passwortgehashte Zugangsdaten, Reset-Revision.
-- `modellkurs-progress-v1`: Antworten, Aufgabenstatus, Selbstchecks, erworbene Shop-Artikel und Avatar-Ausstattung pro Konto.
-- `modellkurs-sessions-v1`: Hash eines kryptografisch zufälligen Sessiontokens mit Ablaufdatum.
-- **Speicherregion:** `eu-central-1` (Frankfurt) wird bei **jedem** Zugriff explizit gesetzt. Bei einem späteren Regionswechsel werden vorhandene Daten nicht automatisch migriert.
-- Sessioncookie: `HttpOnly`, `SameSite=Lax` und auf HTTPS `Secure`. Keine Zugangsdaten in Browser-LocalStorage; nur Gastantworten werden lokal gespeichert.
-- Passwörter werden mit Scrypt, individuellem Salt und 64-Byte-Hash gespeichert. Ein Lehrer kann keine Passwörter auslesen, sondern nur ein vorläufiges neu setzen.
-- Schülerkonten und Lehrerrollen werden serverseitig geprüft. Lehrkräfte können nur Lernende der eigenen Klasse verwalten.
-- Automatisch auswertbare Aufgaben werden **auch serverseitig** anhand der Kursdaten geprüft. Freitext wird niemals automatisch bewertet. Erledigt-Markierung bei Freitext bedeutet **Selbsteinschätzung**.
-- `RESET KLASSE` setzt die Fortschritte aller Schüler/innen der Klasse zurück, erhöht für jedes Konto die Revision und verhindert, dass ältere Fortschrittsspeicherungen einen Lehrkraft-Reset einfach überschreiben.
-
-**Datenschutz / Schulpraxis:** Es werden zwar keine Klarnamen oder E-Mails benötigt, Nickname + Klasse + Lernfortschritt können aber personenbezogene Daten darstellen. Vor produktivem Schuleinsatz Datenverarbeitung, Rechtsgrundlage, Informationspflichten, Aufbewahrung, Netlify-Vertrag/AVV und Schulfreigabe prüfen. Das Paket stellt keine rechtsverbindliche DSGVO-Konformitätsprüfung dar. Es gibt kein öffentliches Leaderboard, um Lernleistungen nicht klassenöffentlich zu machen. Lehrerfortschritte bleiben von den Schülerlisten getrennt.
-
-**Sicherheitsgrenzen:** Der Lehrercode muss geheim bleiben; alle Besitzer des Codes können Lehrkonten für eine Klasse anlegen. Accounts nutzen keine E-Mail-Wiederherstellung. Der Browser ist keine prüfungssichere Umgebung. Netlify Blobs ist für den geplanten Lernkurs zweckmäßig, aber kein transaktionales Datenbanksystem. Gleichzeitige Änderungen desselben Kontos auf mehreren Geräten können zuletzt gespeicherte Antworten überschreiben. Regelmäßige externe Backups sind bei längerem Einsatz sinnvoll.
-
-## PDF-Portfolio
-
-Die Schaltfläche **„PDF erstellen“** erstellt serverseitig ein zusammenhängendes PDF. Es enthält die Fragestellungen und sämtliche schon bearbeiteten Antworten im jeweiligen Kapitel sowie die Kennzeichnung, ob automatisch korrekt bewertet oder selbst eingeschätzt wurde. Das ist auch ohne Registrierung möglich, solange der Kurs über Netlify bereitgestellt wird (die PDF-Funktion benötigt Netlify Functions).
-
-## Testen / Entwickeln
+### Lokale Inhaltskontrolle
 
 ```bash
-npm install
 npm run check
 npm test
 npm run build
-npx netlify-cli dev
 ```
 
-Den Link von Netlify Dev im Browser öffnen. Ein einfacher lokaler HTML-Dateiaufruf (`file://`) unterstützt die Netlify-Functions-Endpunkte nicht. Der reine Gast-Lernpfad kann alternativ von einem lokalen Webserver wie `python -m http.server 8000` geöffnet werden, ohne Konten oder PDF-Erstellung.
+Das reine Frontend kann nach dem Build lokal bereitgestellt werden. **Registrierung und Cloudspeicherung** benötigen Netlify Functions und eine Netlify-Blobs-Umgebung; ein statischer Browseraufruf unterstützt nur den Gastmodus.
 
-## Inhaltliche Pflege
+## Schüler- und Lehrerbereich
 
-- `course-data.js`: Alle Lehrinhalte, Aufgaben, Lösungen, AFB-Stufen, Bonus, Test, Glossar und Shopartikel.
-- `app.js`: Darstellung, Interaktion, Gamification, Authentifizierungsschnittstelle und Lernfortschritt im Browser.
-- `netlify/functions/api.mjs`: Zugangsschutz, Blobs-Zugriffe, Lehrerfunktionen und PDF-Export.
-- `index.html`, `styles.css`: Oberfläche.
-- `assets/karte-a.jpg`, `assets/karte-b.jpg`: Zwei Karten aus der vom Nutzer bereitgestellten Präsentation (ältere geografische und schematische U-Bahn-Karte). Vor öffentlichem Einsatz Bildrechte und Quellenkennzeichnung beachten.
+- Gastmodus: Bearbeitungsfortschritt im Browser gespeichert.
+- Registrierung / Login: eindeutiger Nickname **pro Klasse** und Passwort mit mindestens 8 Zeichen, Passwort-Hash auf dem Server, Sitzungstoken im Browser.
+- Cloud-Fortschritt über Netlify Functions/Blobs; im Browser vorgenommene Änderungen werden verzögert synchronisiert. Die Lernenden können sich von anderen Geräten erneut anmelden.
+- Lehrkräfte sehen **nur Konten ihrer eigenen Klasse** und können Fortschritt zurücksetzen, Schülerkonten löschen oder Passwörter neu erzeugen. Das neu erzeugte Passwort wird **einmalig** angezeigt und sollte den betroffenen Lernenden vertraulich mitgeteilt werden.
+- Ein Fortschrittsstand ist keine geschützte Leistungsbewertung; XP und selbst bewertete Freitextaufgaben sollten nicht als amtliche Note verwendet werden.
 
-**Quelle der fachlichen Kursinhalte:** Vom Auftraggeber bereitgestellte Präsentation *Grundlagen Modelle_2026_Skript.pptx* und Auszug des Informatik-Lehrplans Berufliches Gymnasium Sachsen 2026 (LB 2). Aus Gründen der inhaltlichen Zuverlässigkeit sind CampusMerch und die Zahlenbeispiele ausdrücklich fiktiv. Die Lehrkraft sollte vor dem Einsatz die Darstellung und alle Musterlösungen fachlich prüfen.
+### Datenschutz / Sicherheit vor produktivem Einsatz
 
-## Korrektur in Version 3
+Die Site speichert Klasse, Nickname, Passwort-Hash, Unterrichtsantworten und Lernstände. Deshalb müssen schulischer Datenschutz, Einwilligungs-/Rechtsgrundlage, Informationspflichten und Netlify-Auftragsverarbeitung vor Einsatz geprüft werden. Keine Klarnamen oder sensiblen personenbezogenen Daten in Nicknamen/Freitext empfehlen. Token werden im Browser gespeichert; auf gemeinsam genutzten Geräten abmelden. Die Site benutzt keine Schüler-E-Mail-Adressen. Ein echter Penetrations- oder Lasttest wurde nicht durchgeführt.
 
-Die Version 2 enthielt zwei fest hinterlegte `/8`-Anzeigen. In Version 3 beziehen sowohl die linke Navigation als auch die Kapitel-Fortschrittsanzeige den Nenner aus der tatsächlichen Anzahl der Aufgaben im Kapitel. Bei künftigen Änderungen in `course-data.js` werden die Zähler automatisch angepasst. Nach dem Austausch der Dateien die neue GitHub-Version zu Netlify deployen (ggf. **Clear cache and deploy site**). Die Dateiverweise im HTML enthalten zur Vermeidung älterer Browser-Caches den Versionsparameter `v=3`.
+## Bilder und Lizenzen
+
+Sechs **externe** Abbildungen von Wikimedia Commons werden beim Öffnen des Kurses über das Netz geladen. Sie liegen aus Gründen von Rechten und Dateigröße **nicht in dieser ZIP**. Bei einem Ladefehler erscheint eine **eigene Ersatzillustration**, und ein Link öffnet die Originalabbildung.
+
+| Originalabbildung | Lizenz / Urheber | Quellseite |
+|---|---|---|
+| London Underground full map | Ed g2s u.a., CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:London_Underground_full_map.svg |
+| London Underground with Greater London map | Edgepedia u.a., CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:London_Underground_with_Greater_London_map.svg |
+| Architekturmodell Yale School of Architecture | RukshanV, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Student_model_in_process_at_the_Yale_School_of_Architecture,_2018.jpg |
+| Organization-chart (KENPRO) | Anthony M. Wanjohi, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Organization-chart.png |
+| Gantt diagramm | Frank Murmann, gemeinfrei | https://commons.wikimedia.org/wiki/File:Gantt_diagramm.svg |
+| BPMN2 | Piotr Biernacki, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:BPMN2.jpg |
+
+**Achtung:** Die Londoner historischen Kartengrafiken eignen sich zur Untersuchung des Modellzwecks, nicht für aktuelle Reiseauskünfte. Quellen und Lizenztexte sind im Kurs unmittelbar verlinkt. Bei Namens- und Bildnutzung müssen die jeweiligen CC-Bedingungen erfüllt werden. Das separat verlinkte **offizielle TfL-Material** wird nicht als Bild in diesem Kurs weiterverbreitet.
+
+## Abnahme / bekannte Grenzen
+
+- Der Frontend-Build ist bestanden, Daten/Antwort-Validatoren überprüfen die automatische Prüflogik und richtige Lösungen, auch bei Mathematik.
+- Die Formular- und Klassenfunktionen wurden mit einem **lokalen simulierten Blobs-Store** durchgespielt, nicht auf Netlify produktiv getestet.
+- Desktop und Handy wurden automatisiert in Chromium anhand der Original-HTML/CSS und des Client-JavaScripts geprüft; ein Test auf physischen Android- und iOS-Geräten steht noch aus.
+- Die externen Wikimedia-Bilder benötigen Internetzugang. Ihr tatsächliches Laden aus einem live deployten Netlify-Kurs kann erst auf der Ziel-Site abschließend geprüft werden.
+- Browser-Druckdialog / PDF-Speicherung ist browserabhängig. Druckausgabe in Safari und iOS kann abweichen.
+
+## Fachliche Grundlage
+
+Die Inhalte folgen der bereitgestellten Präsentation **„Grundlagen Modelle_2026_Skript.pptx“**: Modellbegriff und Original, fünf Zwecke, vier Modellarten, drei Merkmale, vier Grenzen und der Praxisfall verspäteter Kundenbestellungen. Zusätzlich werden die fachrichtungsbezogenen Bezüge des Informatik-Lehrplans 2026 in der Klassenstufe 11 berücksichtigt. Die Aufgaben verwenden bewusst neue Beispiele statt nur Folienfragen zu wiederholen.
+
+## KI-Nachweis
+
+Die Konzeption, Gestaltung und technische Überarbeitung dieses Kurses erfolgten am **04.12.2026** unter Nutzung von **ChatGPT (GPT-6, OpenAI)**. Das KI-Werkzeug wurde insbesondere zur Strukturierung von Kursinhalten sowie zur Erstellung und Überarbeitung von HTML, CSS und JavaScript eingesetzt. Eigene Diagramme wurden programmgestützt erstellt. Die fachliche und redaktionelle Prüfung sowie die abschließende Auswahl und Anpassung der Inhalte erfolgen durch die kurserstellende Lehrkraft. Die Kennzeichnung orientiert sich an den Empfehlungen der Universität Hamburg zum Umgang mit generativer KI.

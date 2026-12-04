@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import auth from '../../netlify/functions/auth.mjs';
+import progress from '../../netlify/functions/progress.mjs';
+import admin from '../../netlify/functions/admin.mjs';
+const req=(method,endpoint,body,token)=>new Request('https://example.netlify.app/api/'+endpoint,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
+async function send(fn,method,end,body,token){const response=await fn(req(method,end,body,token));const j=await response.json();return {status:response.status,...j}}
+test('Registrierung, Anmeldung, Klassenbindung, Fortschritt, Lehrerfunktionen',async()=>{
+ process.env.TEACHER_ACCESS_CODE='LehrkraftCode1234567';
+ const s=await send(auth,'POST','auth',{action:'register',className:'BG11a',nickname:'Lernende22',password:'Geheim12345',role:'student'});
+ assert.equal(s.status,201);assert.equal(s.user.role,'student');assert.ok(s.token);
+ const tWrong=await send(auth,'POST','auth',{action:'register',className:'BG11a',nickname:'Lehrkraft2',password:'Geheim12345',role:'teacher',teacherCode:'falscherCode'});
+ assert.equal(tWrong.status,403);
+ const t=await send(auth,'POST','auth',{action:'register',className:'BG11a',nickname:'Lehrkraft2',password:'Geheim12345',role:'teacher',teacherCode:'LehrkraftCode1234567'});
+ assert.equal(t.status,201);assert.equal(t.user.role,'teacher');
+ const duplicate=await send(auth,'POST','auth',{action:'register',className:'BG11a',nickname:'Lernende22',password:'123456789'});
+ assert.equal(duplicate.status,409);
+ const get=await send(auth,'GET','auth',undefined,s.token);assert.equal(get.user.nickname,'Lernende22');
+ const bad=await send(admin,'GET','admin',undefined,s.token);assert.equal(bad.status,403);
+ const example={answers:{M001:{done:true,value:0},M005:{done:true,value:'Begründung'}},inventory:['student']};
+ const saved=await send(progress,'POST','progress',{progress:example},s.token);assert.equal(saved.status,200);
+ const loaded=await send(progress,'GET','progress',undefined,s.token);assert.deepEqual(loaded.progress,example);
+ const list=await send(admin,'GET','admin',undefined,t.token);assert.equal(list.users.length,2);const student=list.users.find(x=>x.nickname==='Lernende22');assert.equal(student.done,2);assert.ok(student.xp>0);
+ const reset=await send(admin,'POST','admin',{action:'reset-password',userId:student.id},t.token);assert.equal(reset.status,200);assert.ok(reset.password.length>=8);
+ const old=await send(auth,'POST','auth',{action:'login',className:'BG11a',nickname:'Lernende22',password:'Geheim12345'});assert.equal(old.status,401);
+ const login=await send(auth,'POST','auth',{action:'login',className:'BG11a',nickname:'Lernende22',password:reset.password});assert.equal(login.status,200);
+ const clear=await send(admin,'POST','admin',{action:'reset-all'},t.token);assert.equal(clear.status,200);
+ const empty=await send(progress,'GET','progress',undefined,login.token);assert.equal(empty.progress,null);
+ const deleteUser=await send(admin,'POST','admin',{action:'delete-user',userId:student.id},t.token);assert.equal(deleteUser.status,200);
+ const noUser=await send(auth,'POST','auth',{action:'login',className:'BG11a',nickname:'Lernende22',password:reset.password});assert.equal(noUser.status,401);
+});
